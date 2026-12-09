@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+  {% for post in posts %}
+    <article class="content-section py-3 px-4 mb-4">
+      <div class="d-flex align-items-start gap-4">
+        <img class="rounded-circle article-img"
+             src="{{ url_for('static', path='profile_pic/male.png') }}"
+             alt="{{ post.author }}'s profile picture"
+             width="64" height="64" loading="lazy">
+        <div class="flex-grow-1">
+          <div class="article-metadata mb-2">
+            <span class="me-2">{{ post.author }}</span>
+            <small class="text-body-secondary">{{ post.date_posted }}</small>
+          </div>
+          <h2 class="h4 article-title">{{ post.title }}</h2>
+          {% if post.content %}
+            <p class="article-content mb-0">{{ post.content }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% else %}
+    <section class="content-section py-4 px-4">
+      <h2 class="h4">No posts yet</h2>
+      <p class="mb-0 text-body-secondary">Check back soon for new posts.</p>
+    </section>
+  {% endfor %}
+{% endblock content %}
