@@ -6,6 +6,8 @@ from fastapi.templating import Jinja2Templates
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarlettHTTPException
+from schema import CreatePost,ResponsePost
+
 app = FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -44,7 +46,25 @@ def get_layout(request: Request):
     return templates.TemplateResponse(
         request, "layout.html", {"posts": posts, "title": "Layout"}
     )
-@app.get("/post/{post_id}", include_in_schema=False)
+@app.get("/post",response_model=list[ResponsePost])
+def get_post():
+    return posts
+
+@app.post("/api/posts",response_model=ResponsePost,status_code=status.HTTP_201_CREATED)
+def create_post(post:CreatePost):
+    new_id=max(p["id"] for p in posts) + 1 if posts else 1
+
+    new_post ={
+        "id":new_id,
+        "title":post.title,
+        "author":post.author,
+        "content":post.content,
+        "date_posted":"April 23 2025",
+    }
+    posts.append(new_post)
+    return new_post
+
+@app.get("/post/{post_id}",response_model=ResponsePost)
 def get_post_by_id(request: Request, post_id: int):
     for post in posts:
         if post["id"] == post_id:
@@ -63,7 +83,7 @@ def get_post_by_id(request: Request, post_id: int):
         detail="Post not available",
     )                   
 
-@app.get("/api/post/{post_id}")
+@app.get("/api/posts/{post_id}")
 def get_post(post_id:int):
     for post in posts:
         if post.get("id")==post_id:
