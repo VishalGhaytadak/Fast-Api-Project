@@ -1,18 +1,39 @@
-from pydantic import BaseModel,ConfigDict,Field
+from datetime import datetime
 
-class PostBase(BaseModel):
-    title:str=Field(min_length=1,max_length=50)
-    author:str=Field(min_length=1,max_length=50)
-    content:str=Field(min_length=1,max_length=150)
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
-class CreatePost(PostBase):
+class UserBase(BaseModel):
+    username: str = Field(min_length=1, max_length=100)
+    email: EmailStr = Field(max_length=100)
+
+
+class UserCreate(UserBase):
     pass
 
 
-class ResponsePost(PostBase):
-    model_config=ConfigDict(from_attributes=True)
-       
-    id:int
-    date_posted:str
+class UserResponse(UserBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    image_file: str | None
+    image_path: str
+
+
+class PostBase(BaseModel):
+    title: str = Field(min_length=1, max_length=100)
+    content: str = Field(min_length=1)
+
+
+class PostCreate(PostBase):
+    user_id: int
+
+
+class PostResponse(PostBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    date_posted: datetime
+    author: UserResponse
 
