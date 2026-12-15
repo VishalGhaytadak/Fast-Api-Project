@@ -1,9 +1,7 @@
-{% extends "layout.html"%}
+{% extends "layout.html" %}
 {% block content %}
-<article class="content-section py-3 px-4 md-4">
-<h1>
-    <a class="article-title" href="#">Oops .... {{status_code}} Error</a>
-</h1>
-<p class="article-content">{{message}}</p>
+<article class="content-section py-4 px-4 mb-4 text-center">
+  <h1 class="h2">{{ status_code }} Error</h1>
+  <p class="article-content mb-0">{{ message }}</p>
 </article>
-{%endblock content%}
+{% endblock content %}
