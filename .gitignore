@@ -14,3 +14,7 @@ venv/
 
 # Minified HTML files
 *.min.html
+*.pyc
+
+# SQLite database
+*.db
