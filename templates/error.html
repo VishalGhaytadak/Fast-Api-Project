@@ -1,7 +1,12 @@
 {% extends "layout.html" %}
 {% block content %}
-<article class="content-section py-4 px-4 mb-4 text-center">
-  <h1 class="h2">{{ status_code }} Error</h1>
-  <p class="article-content mb-0">{{ message }}</p>
-</article>
+<section class="error-card" role="alert" aria-labelledby="errorTitle">
+  <span class="error-code">{{ status_code }}</span>
+  <span class="eyebrow">A small detour</span>
+  <h1 id="errorTitle">We couldn’t complete that request.</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-primary px-4 py-2" href="{{ url_for("home") }}">
+    Return to the homepage
+  </a>
+</section>
 {% endblock content %}

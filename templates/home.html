@@ -1,32 +1,66 @@
 {% extends "layout.html" %}
 {% block content %}
+<section class="page-hero" aria-labelledby="homeTitle">
+  <div class="hero-copy">
+    <span class="eyebrow">Notes, ideas and stories</span>
+    <h1 id="homeTitle">Good ideas deserve to be shared.</h1>
+    <p>A welcoming corner for thoughtful posts, useful lessons, and everyday inspiration.</p>
+  </div>
+  <button type="button" class="btn hero-action px-4 py-3" data-bs-toggle="modal"
+    data-bs-target="#createPostModal">
+    Share your story <span aria-hidden="true">&rarr;</span>
+  </button>
+</section>
+
+<div class="section-heading">
+  <div>
+    <span class="eyebrow">From the community</span>
+    <h2>Latest stories</h2>
+  </div>
+  <span class="post-count">{{ posts|length }} posts</span>
+</div>
+
+<div class="post-list">
   {% for post in posts %}
-    <article class="content-section py-3 px-4 mb-4">
-      <div class="article-layout d-flex align-items-start gap-4">
-        <img class="rounded-circle article-img flex-shrink-0"
-             src="{{ post.author.image_path }}"
-             alt="{{ post.author.username }}'s profile picture"
-             width="64"
-             height="64"
-             loading="lazy">
-        <div class="flex-grow-1">
-          <div class="article-metadata mb-2">
-            <a class="me-2"
-               href="{{ url_for("user_posts", user_id=post.author.id) }}">{{ post.author.username }}</a>
-            <small class="text-body-secondary">{{ post.date_posted.strftime("%B %d, %Y") }}</small>
-          </div>
-          <h2>
-            <a class="article-title"
-               href="{{ url_for("post_page", post_id=post.id) }}">{{ post.title }}</a>
-          </h2>
-          <p class="article-content">{{ post.content }}</p>
+  <article class="post-card">
+    <div class="post-card-header">
+      <div class="author-lockup">
+        <img class="article-img" src="{{ post.author.image_path }}"
+          alt="{{ post.author.username }}'s profile picture" width="64" height="64" loading="lazy">
+        <div class="author-details">
+          <a class="author-name" href="{{ url_for("user_posts", user_id=post.author.id) }}">
+            {{ post.author.username }}
+          </a>
+          <span class="author-label">Community contributor</span>
         </div>
       </div>
-    </article>
+      <time class="post-date" datetime="{{ post.date_posted.isoformat() }}">
+        {{ post.date_posted.strftime("%B %d, %Y") }}
+      </time>
+    </div>
+
+    <h3 class="post-card-title">
+      <a href="{{ url_for("post_page", post_id=post.id) }}">{{ post.title }}</a>
+    </h3>
+    <p class="post-card-content">{{ post.content }}</p>
+
+    <div class="post-card-footer">
+      <span class="post-date">A story worth a moment</span>
+      <a class="read-story" href="{{ url_for("post_page", post_id=post.id) }}">
+        Read story <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </article>
   {% else %}
-    <section class="content-section py-5 px-4 mb-4 text-center">
-      <h1 class="h2">No posts yet</h1>
-      <p class="text-body-secondary mb-0">New posts will appear here when they are published.</p>
-    </section>
+  <section class="empty-state" aria-labelledby="emptyPostsTitle">
+    <span class="empty-state-mark" aria-hidden="true">01</span>
+    <h2 id="emptyPostsTitle">Your feed starts here.</h2>
+    <p>There are no posts yet. Share the first story and give the community something to talk about.</p>
+    <button type="button" class="btn btn-primary px-4 py-2" data-bs-toggle="modal"
+      data-bs-target="#createPostModal">
+      Create the first post
+    </button>
+  </section>
   {% endfor %}
+</div>
 {% endblock content %}

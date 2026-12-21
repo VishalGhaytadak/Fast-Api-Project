@@ -51,7 +51,7 @@ async def home(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
     result = await db.execute(
         select(models.Post).options(selectinload(models.Post.author)),
         )
-    posts = result.scalars().all()
+    posts =  result.scalars().all()
     return templates.TemplateResponse(
         request,
         "home.html",
