@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const savedTheme = localStorage.getItem("fastapi-blog-theme");
+    if (savedTheme === "dark" ||
+      (savedTheme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.setAttribute("data-bs-theme", "dark");
+    }
+  </script>
 
   <!-- Site Info -->
   {% if title %}
@@ -30,16 +37,16 @@
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" type="text/css" href="{{ url_for("static", path='css/main.css') }}?v=3">
+  <link rel="stylesheet" type="text/css" href="{{ url_for("static", path='css/main.css') }}?v=8">
 
   <!-- Set a theme color that matches your website's primary color -->
-  <meta name="theme-color" content="#142a3b">
+  <meta name="theme-color" content="#f6f9fc">
 
 </head>
 
 <body class="d-flex flex-column min-vh-100">
   <header class="site-header">
-    <nav class="navbar navbar-expand-lg bg-steel fixed-top site-navbar" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg bg-steel fixed-top site-navbar">
       <div class="container">
         <a class="navbar-brand brand-lockup me-4" href="{{ url_for("home") }}">
           <span class="brand-mark" aria-hidden="true">F</span>
@@ -54,26 +61,35 @@
             <a class="nav-link active" aria-current="page" href="{{ url_for("home") }}">Home</a>
           </div>
           <div class="navbar-nav navbar-actions gap-2">
-            <button type="button" class="btn btn-primary px-3" data-bs-toggle="modal" data-bs-target="#createPostModal">
-              Create Post
-            </button>
-            <a class="btn btn-outline-light px-3" href="/login">Login</a>
-            <a class="btn btn-primary px-3" href="/register">Register</a>
-
+            <div id="loggedInNav" class="d-none align-items-center gap-2">
+              <button type="button" class="btn btn-primary px-3" data-bs-toggle="modal"
+                data-bs-target="#createPostModal">
+                New Post
+              </button>
+              <span id="usernameDisplay" class="navbar-text"></span>
+              <button class="btn btn-outline-primary px-3" type="button" id="logoutBtn">Logout</button>
+            </div>
+            <div id="loggedOutNav" class="d-flex align-items-center gap-2">
+              <a class="btn btn-outline-primary px-3" href="{{ url_for("login_page") }}">Login</a>
+              <a class="btn btn-primary px-3" href="{{ url_for("register_page") }}">Register</a>
+            </div>
             <div class="nav-item dropdown">
               <button class="nav-link theme-toggle dropdown-toggle" type="button" id="bd-theme"
                 data-bs-toggle="dropdown" aria-expanded="false">
-                <span id="bd-theme-text">Auto theme</span>
+                <span id="bd-theme-text">Light theme</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme">
                 <li>
-                  <button class="dropdown-item" type="button" data-bs-theme-value="light">Light theme</button>
+                  <button class="dropdown-item" type="button" data-bs-theme-value="light"
+                    aria-pressed="true">Light theme</button>
                 </li>
                 <li>
-                  <button class="dropdown-item" type="button" data-bs-theme-value="dark">Dark theme</button>
+                  <button class="dropdown-item" type="button" data-bs-theme-value="dark"
+                    aria-pressed="false">Dark theme</button>
                 </li>
                 <li>
-                  <button class="dropdown-item" type="button" data-bs-theme-value="auto">System default</button>
+                  <button class="dropdown-item" type="button" data-bs-theme-value="auto"
+                    aria-pressed="false">System default</button>
                 </li>
               </ul>
             </div>
@@ -126,7 +142,7 @@
               <p class="compose-subtitle">A good story can start with just a few words.</p>
             </div>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <form id="createPostForm">
           <div class="modal-body compose-body">
@@ -165,9 +181,9 @@
   <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
-        <div class="modal-header bg-success text-white">
+        <div class="modal-header status-header-success">
           <h5 class="modal-title" id="successModalLabel">Success</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p id="successMessage" class="fs-5"></p>
@@ -182,9 +198,9 @@
   <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
-        <div class="modal-header bg-danger text-white">
+        <div class="modal-header status-header-error">
           <h5 class="modal-title" id="errorModalLabel">Error</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p id="errorMessage" class="fs-5"></p>
@@ -206,39 +222,80 @@
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
 
-  <!-- Dark Mode Toggle -->
   <script>
-    const setTheme = (theme) => {
-      if (theme === 'auto') {
-        document.documentElement.setAttribute('data-bs-theme',
-          window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      } else {
-        document.documentElement.setAttribute('data-bs-theme', theme);
-      }
-      localStorage.setItem('theme', theme);
-      
-      // Update button text
-      const themeText = { light: 'Light theme', dark: 'Dark theme', auto: 'Auto theme' };
-      document.getElementById('bd-theme-text').textContent = themeText[theme];
+    const themePreferenceKey = "fastapi-blog-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const themeLabels = {
+      light: "Light theme",
+      dark: "Dark theme",
+      auto: "System default",
     };
 
-    // Set theme on click
-    document.querySelectorAll('[data-bs-theme-value]').forEach(button => {
-      button.addEventListener('click', () => setTheme(button.getAttribute('data-bs-theme-value')));
+    function setTheme(theme) {
+      const activeTheme = theme === "auto"
+        ? (systemTheme.matches ? "dark" : "light")
+        : theme;
+
+      document.documentElement.setAttribute("data-bs-theme", activeTheme);
+      localStorage.setItem(themePreferenceKey, theme);
+      document.getElementById("bd-theme-text").textContent = themeLabels[theme];
+      document.querySelector('meta[name="theme-color"]').setAttribute(
+        "content",
+        activeTheme === "dark" ? "#0b1220" : "#f6f9fc",
+      );
+
+      document.querySelectorAll("[data-bs-theme-value]").forEach((button) => {
+        const selected = button.getAttribute("data-bs-theme-value") === theme;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    document.querySelectorAll("[data-bs-theme-value]").forEach((button) => {
+      button.addEventListener("click", () => {
+        setTheme(button.getAttribute("data-bs-theme-value"));
+      });
     });
 
-    // Initialize
-    setTheme(localStorage.getItem('theme') || 'auto');
+    systemTheme.addEventListener("change", () => {
+      if (localStorage.getItem(themePreferenceKey) === "auto") {
+        setTheme("auto");
+      }
+    });
 
-    </script>
-
+    const savedPreference = localStorage.getItem(themePreferenceKey);
+    setTheme(themeLabels[savedPreference] ? savedPreference : "light");
+  </script>
 
     <script type="module">
+      import { getCurrentUser, getToken, logout } from "/static/js/auth.js";
       import {
         getErrorMessage,
         hideModal,
         showModal,
     } from "/static/js/utils.js";
+
+      async function updateAuthUI() {
+        const user = await getCurrentUser();
+        const loggedInNav = document.getElementById("loggedInNav");
+        const loggedOutNav = document.getElementById("loggedOutNav");
+
+        if (user) {
+          loggedInNav.classList.remove("d-none");
+          loggedInNav.classList.add("d-flex");
+          loggedOutNav.classList.add("d-none");
+          loggedOutNav.classList.remove("d-flex");
+          document.getElementById("usernameDisplay").textContent = user.email;
+        } else {
+          loggedInNav.classList.add("d-none");
+          loggedInNav.classList.remove("d-flex");
+          loggedOutNav.classList.remove("d-none");
+          loggedOutNav.classList.add("d-flex");
+        }
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", logout);
+      updateAuthUI();
 
       const createForm = document.getElementById("createPostForm");
 
@@ -249,9 +306,11 @@
     // Gather form values into a plain object {title: "...", content: "..."}
       const formData = new FormData(createForm);
       const postData = Object.fromEntries(formData.entries());
-
-      // TEMPORARY - hardcoded until authorization (Tutorial 11)
-      postData.user_id = 1;
+      const token = getToken();
+      if (!token) {
+        window.location.assign("{{ url_for("login_page") }}");
+        return;
+      }
 
       try {
         // POST to our API as JSON
@@ -259,6 +318,7 @@
         method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
         },
       body: JSON.stringify(postData),
         });

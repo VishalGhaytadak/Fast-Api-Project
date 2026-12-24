@@ -72,12 +72,12 @@
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header bg-danger text-white">
+      <div class="modal-header delete-modal-header">
         <div>
-          <span class="eyebrow mb-1 text-white-50">This can’t be undone</span>
-          <h2 class="modal-title fs-5 text-white" id="deleteModalLabel">Delete this post?</h2>
+          <span class="eyebrow mb-1">This can’t be undone</span>
+          <h2 class="modal-title fs-5" id="deleteModalLabel">Delete this post?</h2>
         </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <p class="mb-0">Are you sure you want to permanently delete “{{ post.title }}”?</p>
