@@ -1,26 +1,172 @@
 {% extends "layout.html" %}
 {% block content %}
-<article class="content-section py-3 px-4 mb-4">
-    <div class="article-layout d-flex align-items-start gap-4">
-        <img class="rounded-circle article-img flex-shrink-0"
-            src="{{ post.author.image_path }}"
-            alt="{{ post.author.username }}'s profile picture"
-            width="64"
-            height="64"
-            loading="lazy">
-        <div class="flex-grow-1">
-            <div class="article-metadata mb-2">
-                <a class="me-2"
-                    href="{{ url_for('user_posts', user_id=post.author.id) }}">{{ post.author.username }}</a>
-                <small class="text-body-secondary">{{ post.date_posted.strftime("%B %d, %Y") }}</small>
-            </div>
-            <h2 class="article-title">{{ post.title }}</h2>
-            <p class="article-content">{{ post.content }}</p>
-            <div class="post-actions mt-3 pt-3 border-top">
-                <button type="button" class="btn btn-outline-secondary me-1" disabled>Edit Post</button>
-                <button type="button" class="btn btn-outline-danger" disabled>Delete Post</button>
-            </div>
-        </div>
+<a class="back-link mb-3" href="{{ url_for("home") }}">
+  <span aria-hidden="true">&larr;</span> Back to all stories
+</a>
+
+<article class="post-detail-card">
+  <header class="post-detail-header">
+    <div class="author-lockup">
+      <img class="article-img" src="{{ post.author.image_path }}"
+        alt="{{ post.author.username }}'s profile picture" width="64" height="64">
+      <div class="author-details">
+        <a class="author-name" href="{{ url_for("user_posts", user_id=post.author.id) }}">
+          {{ post.author.username }}
+        </a>
+        <span class="author-label">Community contributor</span>
+      </div>
     </div>
+    <time class="post-date" datetime="{{ post.date_posted.isoformat() }}">
+      {{ post.date_posted.strftime("%B %d, %Y") }}
+    </time>
+  </header>
+
+  <div class="post-detail-body">
+    <span class="eyebrow">A community story</span>
+    <h1 class="post-detail-title">{{ post.title }}</h1>
+    <div class="post-detail-content">{{ post.content }}</div>
+  </div>
+
+  <div class="post-actions">
+    <button type="button" class="btn btn-outline-primary px-3" data-bs-toggle="modal"
+      data-bs-target="#editModal">Edit Post</button>
+    <button type="button" class="btn btn-outline-danger px-3" data-bs-toggle="modal"
+      data-bs-target="#deleteModal">Delete Post</button>
+  </div>
 </article>
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow mb-1">Update your story</span>
+          <h2 class="modal-title fs-5" id="editModalLabel">Edit post</h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="editPostForm">
+        <div class="modal-body">
+          <input type="hidden" name="post_id" value="{{ post.id }}">
+          <input type="hidden" name="user_id" value="{{ post.user_id }}">
+          <div class="mb-3">
+            <label for="editTitle" class="form-label fw-bold">Title</label>
+            <input type="text" class="form-control" id="editTitle" name="title" maxlength="100"
+              value="{{ post.title }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="editContent" class="form-label fw-bold">Your story</label>
+            <textarea class="form-control" id="editContent" name="content" rows="6"
+              required>{{ post.content }}</textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary px-4">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <div>
+          <span class="eyebrow mb-1 text-white-50">This can’t be undone</span>
+          <h2 class="modal-title fs-5 text-white" id="deleteModalLabel">Delete this post?</h2>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">Are you sure you want to permanently delete “{{ post.title }}”?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep post</button>
+        <button type="button" class="btn btn-danger px-4" id="confirmDelete">Delete post</button>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock content %}
+
+{% block scripts %}
+<script type="module">
+  import {
+    getErrorMessage,
+    hideModal,
+    showModal,
+  } from "/static/js/utils.js";
+
+  const postId = Number("{{ post.id }}");
+  const editForm = document.getElementById("editPostForm");
+
+  editForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(editForm);
+    const postData = Object.fromEntries(formData.entries());
+    delete postData.post_id;
+    postData.user_id = Number(postData.user_id);
+
+    try {
+      const response = await fetch(`/api/post/${postId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(postData),
+      });
+
+      if (response.ok) {
+        document.getElementById("successMessage").textContent =
+          "Post updated successfully!";
+
+        hideModal("editModal");
+        showModal("successModal");
+
+        document.getElementById("successModal").addEventListener(
+          "hidden.bs.modal",
+          () => window.location.reload(),
+          { once: true },
+        );
+      } else {
+        const error = await response.json();
+        document.getElementById("errorMessage").textContent =
+          getErrorMessage(error);
+
+        hideModal("editModal");
+        showModal("errorModal");
+      }
+    } catch (error) {
+      document.getElementById("errorMessage").textContent =
+        "Network error. Please check your connection and try again.";
+      showModal("errorModal");
+    }
+  });
+
+  document.getElementById("confirmDelete").addEventListener("click", async () => {
+    try {
+      const response = await fetch(`/api/post/${postId}`, {
+        method: "DELETE",
+      });
+
+      if (response.status === 204) {
+        window.location.assign("/");
+      } else {
+        const error = await response.json();
+        document.getElementById("errorMessage").textContent =
+          getErrorMessage(error);
+
+        hideModal("deleteModal");
+        showModal("errorModal");
+      }
+    } catch (error) {
+      document.getElementById("errorMessage").textContent =
+        "Network error. Please check your connection and try again.";
+      showModal("errorModal");
+    }
+  });
+</script>
+{% endblock scripts %}
