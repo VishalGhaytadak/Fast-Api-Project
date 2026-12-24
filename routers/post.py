@@ -7,25 +7,23 @@ from sqlalchemy.orm import selectinload
 
 import models
 from database import get_db
-from schema import PostCreate, PostResponse, PostUpdate
+from schema import PostCreate, PostReplace, PostResponse, PostUpdate
+from routers.user import get_current_user
 
 router = APIRouter()
 
 
 
 @router.post("/", response_model=PostResponse, status_code=status.HTTP_201_CREATED)
-async def create_post(post: PostCreate, db: Annotated[AsyncSession, Depends(get_db)]):
-    result = await db.execute(select(models.User).where(models.User.id == post.user_id))
-    user = result.scalars().first()
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
-        )
+async def create_post(
+    post: PostCreate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[models.User, Depends(get_current_user)],
+):
     new_post = models.Post(
         title=post.title,
         content=post.content,
-        user_id=post.user_id,
+        user_id=current_user.id,
     )
     db.add(new_post)
     await db.commit()
@@ -48,7 +46,7 @@ async def get_all_post(db: Annotated[AsyncSession, Depends(get_db)]):
     return posts
 
 @router.put("/{post_id}",response_model=PostResponse)
-async def update_post_full(post_id:int,post_data:PostCreate,db:Annotated[AsyncSession,Depends(get_db)]):
+async def update_post_full(post_id:int,post_data:PostReplace,db:Annotated[AsyncSession,Depends(get_db)]):
     result=await db.execute(select(models.Post).where(models.Post.id == post_id))
     post =result.scalars().first()
 

@@ -39,11 +39,27 @@ app.mount("/media", StaticFiles(directory=BASE_DIR / "media"), name="media")
 
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
+
 app.include_router(user.router,prefix="/api/user",tags=["user"])
 app.include_router(post.router,prefix="/api/post",tags=["post"])
 from schema import PostResponse
 
+@app.get("/login", include_in_schema=False)
+async def login_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "login.html",
+        {"title": "Login"},
+    )
 
+
+@app.get("/register", include_in_schema=False)
+async def register_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "register.html",
+        {"title": "Register"},
+    )
 
 @app.get("/", include_in_schema=False, name="home")
 @app.get("/posts", include_in_schema=False, name="posts")

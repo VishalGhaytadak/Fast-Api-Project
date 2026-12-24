@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="page-hero" aria-labelledby="loginTitle">
+  <div class="hero-copy">
+    <span class="eyebrow">Welcome back</span>
+    <h1 id="loginTitle">Sign in to your account.</h1>
+    <p>Use your email and password to continue.</p>
+  </div>
+</section>
+
+<section class="sidebar-card" aria-labelledby="loginFormTitle">
+  <h2 id="loginFormTitle">Login</h2>
+  <form id="loginForm">
+    <div class="mb-3">
+      <label class="form-label fw-bold" for="loginEmail">Email</label>
+      <input class="form-control" id="loginEmail" name="username" type="email"
+        autocomplete="email" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-bold" for="loginPassword">Password</label>
+      <input class="form-control" id="loginPassword" name="password" type="password"
+        autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary px-4" type="submit">Sign in</button>
+  </form>
+  <p class="mt-3 mb-0">New here? <a href="{{ url_for("register_page") }}">Create an account</a>.</p>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module">
+  import { setToken } from "/static/js/auth.js";
+  import { getErrorMessage, showModal } from "/static/js/utils.js";
+
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    try {
+      const response = await fetch("/api/user/token", {
+        method: "POST",
+        body: new FormData(form),
+      });
+
+      if (!response.ok) {
+        document.getElementById("errorMessage").textContent =
+          getErrorMessage(await response.json());
+        showModal("errorModal");
+        return;
+      }
+
+      const token = await response.json();
+      setToken(token.access_token);
+      window.location.assign("/");
+    } catch {
+      document.getElementById("errorMessage").textContent =
+        "Network error. Please check your connection and try again.";
+      showModal("errorModal");
+    }
+  });
+</script>
+{% endblock scripts %}
