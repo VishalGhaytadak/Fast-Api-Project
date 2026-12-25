@@ -61,6 +61,16 @@ async def register_page(request: Request):
         {"title": "Register"},
     )
 
+
+
+@app.get("/account", include_in_schema=False, name="account_page")
+async def account_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "account.html",
+        {"title": "account"},
+    )
+
 @app.get("/", include_in_schema=False, name="home")
 @app.get("/posts", include_in_schema=False, name="posts")
 async def home(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
