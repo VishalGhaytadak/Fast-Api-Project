@@ -548,6 +548,239 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+.account-page {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+.account-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.account-page-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.account-page-heading p {
+  max-width: 38rem;
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+}
+
+.account-profile-card,
+.account-panel,
+.account-danger-zone {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 95% 0%, var(--brand-soft), transparent 18rem),
+    var(--surface);
+}
+
+.account-avatar {
+  width: 5.25rem;
+  height: 5.25rem;
+  flex: 0 0 auto;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 1px var(--line);
+  object-fit: cover;
+}
+
+.account-profile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-overline {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--brand);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-profile-info h2 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.account-profile-email {
+  overflow-wrap: anywhere;
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.account-profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.account-profile-badge span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #4a9b70;
+}
+
+.account-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.9fr);
+  align-items: start;
+  gap: 1.1rem;
+}
+
+.account-side-panels {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.account-panel {
+  min-width: 0;
+  padding: clamp(1.2rem, 2.5vw, 1.7rem);
+}
+
+.account-panel-heading h2,
+.account-feature-heading h2,
+.account-danger-zone h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.account-panel-copy {
+  margin: 0.55rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.account-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.account-form-grid .mb-3 {
+  min-width: 0;
+  margin-bottom: 0 !important;
+}
+
+.account-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.account-form-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.account-form-note {
+  max-width: 16rem;
+}
+
+.account-form-footer .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.account-feature-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.account-feature-heading .account-overline {
+  margin-bottom: 0.2rem;
+}
+
+.account-feature-icon {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.account-feature-panel .account-panel-copy {
+  margin-bottom: 1rem;
+}
+
+.account-coming-soon {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.account-danger-zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 2.5vw, 1.7rem);
+  border-color: color-mix(in srgb, var(--danger), transparent 55%);
+}
+
+.account-danger-zone .account-overline,
+.account-danger-zone h2 {
+  color: var(--danger);
+}
+
+.account-danger-zone p {
+  max-width: 38rem;
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .post-detail-card {
   padding: clamp(1.4rem, 4vw, 3rem);
 }
@@ -690,6 +923,47 @@ textarea:focus-visible {
   background-color: var(--surface);
   color: var(--ink);
   box-shadow: 0 0 0 0.22rem rgba(74, 133, 171, 0.17);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 3.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.password-toggle:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.password-toggle:focus-visible {
+  outline: 3px solid rgba(89, 153, 193, 0.65);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .form-control::placeholder {
@@ -961,6 +1235,15 @@ textarea:focus-visible {
     padding: 0.8rem 0 1rem;
   }
 
+  .account-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .site-navbar .navbar-nav {
     align-items: stretch;
   }
@@ -1036,5 +1319,24 @@ textarea:focus-visible {
 
   .compose-footer {
     padding: 0.25rem 1.25rem 1.25rem;
+  }
+
+  .account-profile-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .account-profile-badge {
+    margin-left: calc(5.25rem + 1.1rem);
+  }
+
+  .account-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-form-footer,
+  .account-danger-zone {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
