@@ -32,7 +32,7 @@ class Token(BaseModel):
     
 
 class PostBase(BaseModel):
-    title: str = Field(min_length=1, max_length=20)
+    title: str = Field(min_length=1, max_length=100)
     content: str = Field(min_length=1)
 
 
@@ -44,7 +44,7 @@ class PostReplace(PostBase):
 
 
 class PostUpdate(BaseModel):
-    title:str | None = Field(default=None,min_length=1,max_length=20)
+    title:str | None = Field(default=None,min_length=1,max_length=100)
     content : str | None = Field(default=None,min_length=1) 
 
 
@@ -56,3 +56,10 @@ class PostResponse(PostBase):
     date_posted: datetime
     author: UserPublic
 
+
+class PaginationResponse(BaseModel):
+    posts:list[PostResponse]
+    total:int
+    skip:int
+    limit:int
+    has_more:bool
