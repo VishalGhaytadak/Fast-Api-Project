@@ -2,145 +2,155 @@
 {% block content_column_class %}col-12 page-column{% endblock content_column_class %}
 {% block sidebar_column_class %}d-none{% endblock sidebar_column_class %}
 {% block content %}
-    <div class="account-page">
-        <header class="account-page-heading">
-            <div>
-                <span class="eyebrow">Your space</span>
-                <h1>Account settings</h1>
-                <p>Manage your profile information and account preferences.</p>
-            </div>
-            <a class="btn btn-outline-primary px-3" href="{{ url_for("home") }}">Back to posts</a>
-        </header>
-
-        <section class="account-profile-card" aria-label="Profile summary">
-            <img id="profileImage"
-                 class="account-avatar"
-                 src="/static/profile_pic/user.png"
-                 alt="Profile picture">
-            <div class="account-profile-info">
-                <span class="account-overline">Profile</span>
-                <h2 id="displayUsername">Loading profile...</h2>
-                <p id="displayEmail" class="account-profile-email">Your account email</p>
-            </div>
-            <span class="account-profile-badge">
-                <span aria-hidden="true"></span>
-                Account
-            </span>
-        </section>
-
-        <div class="account-content-grid">
-            <section class="account-panel" aria-labelledby="profileSettingsTitle">
-                <div class="account-panel-heading">
-                    <div>
-                        <span class="account-overline">Personal details</span>
-                        <h2 id="profileSettingsTitle">Profile information</h2>
-                    </div>
-                </div>
-                <p class="account-panel-copy">Update the name and email address associated with your account.</p>
-
-                <form id="updateProfileForm">
-                    <div class="account-form-grid">
-                        <div class="mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="username"
-                                   name="username"
-                                   autocomplete="username"
-                                   required
-                                   minlength="1"
-                                   maxlength="50">
-                        </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email address</label>
-                            <input type="email"
-                                   class="form-control"
-                                   id="email"
-                                   name="email"
-                                   autocomplete="email"
-                                   required>
-                        </div>
-                    </div>
-                    <div class="account-form-footer">
-                        <span class="account-form-note">Your email is used for signing in.</span>
-                        <button type="submit" class="btn btn-primary px-4">Save changes</button>
-                    </div>
-                </form>
-            </section>
-
-            <div class="account-side-panels">
-                <section class="account-panel account-feature-panel" aria-labelledby="photoSettingsTitle">
-                    <div class="account-feature-heading">
-                        <span class="account-feature-icon" aria-hidden="true">01</span>
-                        <div>
-                            <span class="account-overline">Coming soon</span>
-                            <h2 id="photoSettingsTitle">Profile photo</h2>
-                        </div>
-                    </div>
-                    <p class="account-panel-copy">Profile photo uploads are not available yet.</p>
-                    <p class="account-coming-soon" role="note">
-                        Image uploads will be added in a future update.
-                    </p>
-                </section>
-
-                <section class="account-panel account-feature-panel" aria-labelledby="passwordSettingsTitle">
-                    <div class="account-feature-heading">
-                        <span class="account-feature-icon" aria-hidden="true">02</span>
-                        <div>
-                            <span class="account-overline">Coming soon</span>
-                            <h2 id="passwordSettingsTitle">Password</h2>
-                        </div>
-                    </div>
-                    <p class="account-panel-copy">Password changes are not available yet.</p>
-                    <button type="button" class="btn btn-outline-secondary" disabled>Change password</button>
-                </section>
-            </div>
-        </div>
-
-        <section class="account-danger-zone" aria-labelledby="dangerZoneTitle">
-            <div>
-                <span class="account-overline">Irreversible action</span>
-                <h2 id="dangerZoneTitle">Delete account</h2>
-                <p>Deleting your account also removes your posts. This action cannot be undone.</p>
-            </div>
-            <button type="button"
-                    class="btn btn-outline-danger px-3"
-                    data-bs-toggle="modal"
-                    data-bs-target="#deleteAccountModal">Delete account</button>
-        </section>
+<div class="account-page">
+  <header class="account-page-heading">
+    <div>
+      <span class="eyebrow">Your space</span>
+      <h1>Account settings</h1>
+      <p>Manage your profile information and account preferences.</p>
     </div>
+    <a class="btn btn-outline-primary px-3" href="{{ url_for("home") }}">Back to posts</a>
+  </header>
 
-    <div class="modal fade"
-         id="deleteAccountModal"
-         tabindex="-1"
-         aria-labelledby="deleteAccountModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title" id="deleteAccountModalLabel">Delete Account?</h5>
-                    <button type="button"
-                            class="btn-close btn-close-white"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="fs-5">
-                        Are you sure you want to delete your account? This action cannot be undone. All your posts will be permanently deleted.
-                    </p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteAccount">Delete Account</button>
-                </div>
-            </div>
-        </div>
+  <section class="account-profile-card" aria-label="Profile summary">
+    <img id="profileImage" class="account-avatar" src="/static/profile_pic/user.png" alt="Profile picture">
+    <div class="account-profile-info">
+      <span class="account-overline">Profile</span>
+      <h2 id="displayUsername">Loading profile...</h2>
+      <p id="displayEmail" class="account-profile-email">Your account email</p>
     </div>
+    <span class="account-profile-badge">
+      <span aria-hidden="true"></span>
+      Account
+    </span>
+  </section>
+
+  <div class="account-content-grid">
+    <section class="account-panel" aria-labelledby="profileSettingsTitle">
+      <div class="account-panel-heading">
+        <div>
+          <span class="account-overline">Personal details</span>
+          <h2 id="profileSettingsTitle">Profile information</h2>
+        </div>
+      </div>
+      <p class="account-panel-copy">Update the name and email address associated with your account.</p>
+
+      <form id="updateProfileForm">
+        <div class="account-form-grid">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" autocomplete="username" required
+              minlength="1" maxlength="50">
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="account-form-footer">
+          <span class="account-form-note">Your email is used for signing in.</span>
+          <button type="submit" class="btn btn-primary px-4">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="account-side-panels">
+    <section class="account-panel account-feature-panel" aria-labelledby="photoSettingsTitle">
+    
+      <div class="account-feature-heading">
+        <span class="account-feature-icon" aria-hidden="true">01</span>
+        <div>
+          <span class="account-overline">Photo</span>
+          <h2 id="photoSettingsTitle">Profile photo</h2>
+        </div>
+      </div>
+    
+      <div class="profile-picture-editor">
+        <div class="profile-picture-preview-column">
+          <div id="imagePreview" class="profile-picture-preview d-none" aria-label="Drag to reposition profile picture">
+            <img id="cropImage" alt="Profile picture preview" draggable="false">
+          </div>
+          <div id="cropControls" class="crop-controls d-none">
+            <label for="cropZoom" class="form-label mb-1">Zoom</label>
+            <input type="range" class="form-range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+            <small class="text-body-secondary">Drag the image to choose the profile area.</small>
+          </div>
+        </div>
+    
+        <div class="profile-picture-controls">
+          <label for="pictureInput" class="form-label">
+            Choose profile picture
+          </label>
+    
+          <div class="profile-picture-file-row">
+            <input type="file"
+                   class="profile-picture-file-input"
+                   id="pictureInput"
+                   accept="image/jpeg,image/png,image/gif,image/webp">
+            <label for="pictureInput" class="btn btn-outline-primary profile-picture-file-button">
+              Choose file
+            </label>
+
+            <button type="button" class="btn btn-primary profile-picture-upload" id="uploadPictureBtn" disabled>
+              Upload
+            </button>
+          </div>
+    
+          <small class="text-body-secondary">
+            Maximum file size: 5MB. Supported formats: JPEG, PNG, GIF, WebP.
+          </small>
+        </div>
+      </div>
+    </section>
+      <section class="account-panel account-feature-panel" aria-labelledby="passwordSettingsTitle">
+        <div class="account-feature-heading">
+          <span class="account-feature-icon" aria-hidden="true">02</span>
+          <div>
+            <span class="account-overline">Coming soon</span>
+            <h2 id="passwordSettingsTitle">Password</h2>
+          </div>
+        </div>
+        <p class="account-panel-copy">Password changes are not available yet.</p>
+        <button type="button" class="btn btn-outline-secondary" disabled>Change password</button>
+      </section>
+    </div>
+  </div>
+
+  <section class="account-danger-zone" aria-labelledby="dangerZoneTitle">
+    <div>
+      <span class="account-overline">Irreversible action</span>
+      <h2 id="dangerZoneTitle">Delete account</h2>
+      <p>Deleting your account also removes your posts. This action cannot be undone.</p>
+    </div>
+    <button type="button" class="btn btn-outline-danger px-3" data-bs-toggle="modal"
+      data-bs-target="#deleteAccountModal">Delete account</button>
+  </section>
+</div>
+
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteAccountModalLabel">Delete Account?</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="fs-5">
+          Are you sure you want to delete your account? This action cannot be undone. All your posts will be permanently
+          deleted.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteAccount">Delete Account</button>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock content %}
 {% block scripts %}
-    <script type="module">
+<script type="module">
   import { getCurrentUser, getToken, logout, clearUserCache } from "/static/js/auth.js";
   import { getErrorMessage, showModal, hideModal } from "/static/js/utils.js";
 
@@ -167,6 +177,259 @@
     document.getElementById("username").value = user.username;
     document.getElementById("email").value = user.email;
   }
+
+  // Image Preview Handler
+  const pictureInput = document.getElementById('pictureInput');
+  const imagePreview = document.getElementById('imagePreview');
+  const cropImage = document.getElementById('cropImage');
+  const cropControls = document.getElementById('cropControls');
+  const cropZoom = document.getElementById('cropZoom');
+  const uploadBtn = document.getElementById('uploadPictureBtn');
+  let selectedImage = null;
+  let baseScale = 1;
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  function clamp(value, minimum, maximum) {
+    return Math.min(Math.max(value, minimum), maximum);
+  }
+
+  function applyCropPosition() {
+    if (!selectedImage) {
+      return;
+    }
+
+    const stageWidth = imagePreview.clientWidth;
+    const stageHeight = imagePreview.clientHeight;
+    const scale = baseScale * zoom;
+    const displayWidth = selectedImage.naturalWidth * scale;
+    const displayHeight = selectedImage.naturalHeight * scale;
+
+    const minimumX = stageWidth - displayWidth;
+    const maximumX = 0;
+    const minimumY = stageHeight - displayHeight;
+    const maximumY = 0;
+
+    offsetX = clamp(offsetX, minimumX, maximumX);
+    offsetY = clamp(offsetY, minimumY, maximumY);
+
+    const left = (stageWidth - displayWidth) / 2 + offsetX;
+    const top = (stageHeight - displayHeight) / 2 + offsetY;
+
+    cropImage.style.width = `${displayWidth}px`;
+    cropImage.style.height = `${displayHeight}px`;
+    cropImage.style.left = `${left}px`;
+    cropImage.style.top = `${top}px`;
+  }
+
+  pictureInput.addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const fileButton = document.querySelector('.profile-picture-file-button');
+      fileButton.textContent = file.name.length > 24
+        ? `${file.name.slice(0, 21)}...`
+        : file.name;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        cropImage.onload = () => {
+          const stageWidth = imagePreview.clientWidth;
+          const stageHeight = imagePreview.clientHeight;
+          baseScale = Math.max(
+            stageWidth / cropImage.naturalWidth,
+            stageHeight / cropImage.naturalHeight,
+          );
+          zoom = 1;
+          offsetX = 0;
+          offsetY = 0;
+          cropZoom.value = '1';
+          selectedImage = cropImage;
+          applyCropPosition();
+        };
+        cropImage.src = e.target.result;
+        imagePreview.classList.remove('d-none');
+        cropControls.classList.remove('d-none');
+      };
+      reader.readAsDataURL(file);
+
+      uploadBtn.disabled = false;
+    } else {
+      imagePreview.classList.add('d-none');
+      cropControls.classList.add('d-none');
+      selectedImage = null;
+      uploadBtn.disabled = true;
+    }
+  });
+
+  cropZoom.addEventListener('input', () => {
+    zoom = Number(cropZoom.value);
+    applyCropPosition();
+  });
+
+  imagePreview.addEventListener('pointerdown', (event) => {
+    if (!selectedImage) {
+      return;
+    }
+    dragging = true;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    dragOffsetX = offsetX;
+    dragOffsetY = offsetY;
+    imagePreview.setPointerCapture(event.pointerId);
+  });
+
+  imagePreview.addEventListener('pointermove', (event) => {
+    if (!dragging) {
+      return;
+    }
+    offsetX = dragOffsetX + event.clientX - dragStartX;
+    offsetY = dragOffsetY + event.clientY - dragStartY;
+    applyCropPosition();
+  });
+
+  imagePreview.addEventListener('pointerup', (event) => {
+    dragging = false;
+    imagePreview.releasePointerCapture(event.pointerId);
+  });
+
+  imagePreview.addEventListener('pointercancel', () => {
+    dragging = false;
+  });
+
+  window.addEventListener('resize', () => {
+    if (selectedImage) {
+      const stageWidth = imagePreview.clientWidth;
+      const stageHeight = imagePreview.clientHeight;
+      baseScale = Math.max(
+        stageWidth / selectedImage.naturalWidth,
+        stageHeight / selectedImage.naturalHeight,
+      );
+      applyCropPosition();
+    }
+  });
+
+  function createCroppedImage() {
+    return new Promise((resolve, reject) => {
+      if (!selectedImage) {
+        reject(new Error('No image selected'));
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 300;
+      canvas.height = 300;
+      const context = canvas.getContext('2d');
+      const stageWidth = imagePreview.clientWidth;
+      const stageHeight = imagePreview.clientHeight;
+      const scale = baseScale * zoom;
+
+      const sourceLeft = -(stageWidth - selectedImage.naturalWidth * scale) / 2 -
+        offsetX;
+      const sourceTop = -(stageHeight - selectedImage.naturalHeight * scale) / 2 -
+        offsetY;
+
+      context.drawImage(
+        selectedImage,
+        sourceLeft / scale,
+        sourceTop / scale,
+        stageWidth / scale,
+        stageHeight / scale,
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+      );
+
+      canvas.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error('Could not create cropped image'));
+        }
+      }, 'image/jpeg', 0.85);
+    });
+  }
+
+    // Upload Profile Picture Handler
+  uploadBtn.addEventListener('click', async () => {
+    const token = getToken();
+    if (!token) {
+      window.location.href = '/login';
+      return;
+    }
+
+    if (!pictureInput.files[0] || !selectedImage) {
+      return;
+    }
+
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = 'Uploading...';
+
+    try {
+      const croppedBlob = await createCroppedImage();
+      const formData = new FormData();
+      formData.append('file', croppedBlob, 'profile.jpg');
+
+      const response = await fetch(`/api/user/${currentUserId}/picture`, {
+        method: 'PATCH',
+        headers: {
+          // Don't set Content-Type — browser sets multipart boundary automatically
+          'Authorization': `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      if (response.status === 401) {
+        window.location.href = '/login';
+        return;
+      }
+
+      if (response.status === 403) {
+        document.getElementById('errorMessage').textContent =
+          'You are not authorized to update this profile picture.';
+        showModal('errorModal');
+        return;
+      }
+
+      if (response.ok) {
+        const data = await response.json();
+
+        clearUserCache();
+
+        document.getElementById('profileImage').src = data.image_path;
+
+        pictureInput.value = '';
+        imagePreview.classList.add('d-none');
+        cropControls.classList.add('d-none');
+        cropImage.removeAttribute('src');
+        selectedImage = null;
+        document.querySelector('.profile-picture-file-button').textContent = 'Choose file';
+
+        document.getElementById('successMessage').textContent =
+          'Profile picture updated successfully!';
+        showModal('successModal');
+      } else {
+        const error = await response.json();
+        document.getElementById('errorMessage').textContent = getErrorMessage(error);
+        showModal('errorModal');
+      }
+    } catch (error) {
+      document.getElementById('errorMessage').textContent =
+        'Network error. Please check your connection and try again.';
+      showModal('errorModal');
+    } finally {
+      uploadBtn.disabled = pictureInput.files.length === 0;
+      uploadBtn.textContent = 'Upload';
+    }
+  });
+
+
+
 
   // Update Profile Form Handler
   const updateForm = document.getElementById('updateProfileForm');
@@ -283,5 +546,5 @@
 
   // Load user data on page load
   loadUserData();
-    </script>
+</script>
 {% endblock scripts %}
