@@ -66,6 +66,7 @@
                 data-bs-target="#createPostModal">
                 New Post
               </button>
+              <a class="btn btn-outline-primary px-3" id="myPostsBtn" href="#">My Posts</a>
               <a class="btn btn-light mb-2 mb-md-0 me-md-3" href="{{ url_for('account_page') }}"
                 id="accountBtn">Account</a>
               <span id="usernameDisplay" class="navbar-text"></span>
@@ -282,6 +283,7 @@
       const loggedInNav = document.getElementById("loggedInNav");
       const loggedOutNav = document.getElementById("loggedOutNav");
       const accountBtn = document.getElementById("accountBtn");
+      const myPostsBtn = document.getElementById("myPostsBtn");
 
       if (user) {
         loggedInNav.classList.remove("d-none");
@@ -289,6 +291,7 @@
         loggedOutNav.classList.add("d-none");
         loggedOutNav.classList.remove("d-flex");
         accountBtn.textContent = user.username;
+        myPostsBtn.href = `/users/${user.id}/posts`;
       } else {
         loggedInNav.classList.add("d-none");
         loggedInNav.classList.remove("d-flex");

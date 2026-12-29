@@ -1,14 +1,14 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, status,Query
+from sqlalchemy import select,func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 import models
 from auth import CurrentUser
 from database import get_db
-from schema import PostCreate, PostResponse, PostUpdate
+from schema import PostCreate, PostResponse, PostUpdate,PaginationResponse
 router = APIRouter()
 
 
@@ -38,11 +38,34 @@ async def get_post(post_id: int, db: Annotated[AsyncSession, Depends(get_db)]):
         return post
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found")
 
-@router.get("/", response_model=list[PostResponse])
-async def get_all_post(db: Annotated[AsyncSession, Depends(get_db)]):
-    result = await db.execute(select(models.Post).options(selectinload(models.Post.author)))
+@router.get("/", response_model=PaginationResponse)
+async def get_all_post(
+    db: Annotated[AsyncSession,Depends(get_db)],
+    skip:Annotated[int,Query(ge=0)]=0,
+    limit:Annotated[int,Query(le=100)]=10,
+    ):
+
+    count_result=await db.execute(select(func.count()).select_from(models.Post))
+    total=count_result.scalar() or 0
+
+
+    result = await db.execute(select(models.Post)
+        .options(selectinload(models.Post.author))
+        .order_by(models.Post.date_posted.desc())
+        .offset(skip)
+        .limit(limit),
+    )
     posts = result.scalars().all()
-    return posts
+
+    has_more=skip + len(posts) < total
+
+    return PaginationResponse(
+        posts=[PostResponse.model_validate(post) for post in posts],
+        total=total,
+        skip=skip,
+        limit=limit,
+        has_more=has_more
+    )
 
 @router.put("/{post_id}", response_model=PostResponse)
 async def update_post_full(
