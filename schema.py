@@ -25,7 +25,6 @@ class UserPrivate(UserPublic):
 class UserUpdate(BaseModel):
     username: str | None = Field(min_length=1, max_length=100,default=None)
     email:EmailStr=Field(max_length=120,default=None)
-    img_file: str | None = Field(min_length=1, max_length=100,default=None)
     
 class Token(BaseModel):
     access_token:str
